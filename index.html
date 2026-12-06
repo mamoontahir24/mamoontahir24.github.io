@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mamoon Tahir – Electrical Engineer Portfolio</title>
+<meta name="description" content="Mamoon Tahir – M2 Electrical Engineering (WICS), Université Grenoble Alpes. Power electronics firmware on STM32, RF and microwave design, inverter repair. Internship from February 2027.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, technical, an engineer's lab notebook
+   IDEA: a measurement sheet — real VNA results and real numbers from each project
+   PICTURE: measured S-parameters of the Wilkinson dividers (real data from the report)
+   COLOUR and TYPE: white, ink #14161a, deep teal #0b5d63; IBM Plex Serif titles, Plex Sans text
+   LAYOUT: header with picture, section links, projects by domain, experience, education, skills */
+:root{--bg:#ffffff;--ink:#14161a;--mute:#5a6168;--ac:#0b5d63;--rule:#dfe3e6;--panel:#f3f6f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1416;--ink:#e7eef0;--mute:#9fb0b5;--ac:#5cc3c9;--rule:#24343a;--panel:#122026}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+a{color:var(--ac)}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.top h1{font-size:clamp(36px,5vw,52px)}
+.lead{font-size:17px;max-width:62ch;margin:14px 0 18px}
+.meta{color:var(--mute);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ac);border-radius:6px;text-decoration:none;font-weight:500}
+.links a.p{background:var(--ac);color:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.tabs button{min-height:40px;padding:0 14px;border:1px solid var(--ac);border-radius:6px;background:transparent;color:var(--ac);font:500 14px "IBM Plex Sans",sans-serif;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ac);color:var(--bg)}.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fig{position:relative;min-height:320px;background:var(--panel);border-radius:10px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+figure{margin:0}figure img{width:100%;height:auto;display:block;border-radius:8px;background:#fff;padding:8px;border:1px solid var(--rule)}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;gap:20px;overflow-x:auto;padding:12px max(5vw,16px);white-space:nowrap}
+.nav a{text-decoration:none;font-weight:500;font-size:15px;flex:none}
+@media(max-width:780px){.top{grid-template-columns:1fr}}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<header class="band"><div class="wrap top">
+ <div>
+  <h1>Mamoon Tahir</h1>
+  <p class="meta">M2 Electrical Engineering, WICS (Wireless Integrated Circuits and Systems) · Université Grenoble Alpes / Grenoble INP–Phelma</p>
+  <p class="lead">Electrical engineer working across three areas: firmware for power converters on STM32, RF and microwave design with VNA measurement, and component-level repair of inverter boards from industry. Looking for a 5–6 month internship from February 2027 in embedded systems, power electronics, RF/wireless or test and measurement.</p>
+  <div class="links">
+   <a class="p" href="https://linkedin.com/in/mamoontahir143">LinkedIn</a>
+   <a href="mailto:mamoontahir24@gmail.com">Email</a>
+  </div>
+  <p class="meta" style="margin-top:10px">mamoontahir24@gmail.com · University: mamoontahir@etu.univ-grenoble-alpes.fr · +33 7 44 15 21 08 · Saint-Martin-d'Hères (Grenoble), France · open to relocation in Europe</p>
+ </div>
+ <figure><div class="tabs" role="tablist"><button data-k="S11" aria-pressed="true">Input match</button><button data-k="S21">Power split</button><button data-k="S22">Output match</button><button data-k="S32">Isolation</button></div>
+ <div class="fig"><svg id="sp" role="img" aria-label="Measured S-parameters of the two Wilkinson dividers"></svg></div>
+ <figcaption>Measured data (Rohde &amp; Schwarz ZNB8 VNA): conventional vs miniaturised 2.45 GHz Wilkinson divider on FR4. M2 project with Osama Khan.</figcaption></figure>
+</div></header>
+
+<nav class="nav"><div class="wrap"><a href="#power">Power electronics &amp; embedded</a><a href="#rf">RF &amp; microwave</a><a href="#coursework">Lab work</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a></div></nav>
+
+<style>
+.sec h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.sec .intro{color:var(--mute);max-width:70ch;margin:0 0 20px}
+.feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;border-top:2px solid var(--ac);padding-top:16px;margin-bottom:28px}
+.feature h3{font-size:22px;margin-bottom:4px}
+.tag{color:var(--mute);font-size:14px;margin-bottom:8px}
+ul{margin:6px 0 0;padding-left:1.1em}li{margin:4px 0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.fact{background:var(--panel);border-radius:8px;padding:12px 14px}
+.fact b{display:block;font-size:22px;font-family:"IBM Plex Serif",serif;color:var(--ac);font-variant-numeric:tabular-nums}
+.fact span{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.card{border-top:2px solid var(--ac);padding:14px 0 4px}
+.card h3{font-size:19px;margin-bottom:4px}
+.alt{background:var(--panel)}.alt .fact{background:var(--bg)}
+@media(max-width:780px){.feature{grid-template-columns:1fr}}
+</style>
+
+<section class="band sec" id="power"><div class="wrap">
+ <h2>Power electronics &amp; embedded</h2>
+ <p class="intro">Firmware that drives real converter hardware, and the industry years spent repairing it.</p>
+ <article class="feature">
+  <div>
+   <h3>Embedded control and sensing for a 1 kW modular AC/DC converter</h3>
+   <p class="tag">G2Elab, Université Grenoble Alpes · RELIFE project · M1 internship, firmware lead · May–Jul 2026</p>
+   <p>A laboratory prototype that turns a 48 V DC bus into 230 V AC at 50 Hz with five identical Conversion Standard Cells in an input-parallel, output-series layout. Each cell has a Dual Active Bridge (isolated DC/DC) and a full-bridge inverter. Two OwnTech SPIN boards (STM32G474) drive all 14 PWM signals. A hardware engineer, Usama Zafar, designed the interface board; I wrote all the firmware.</p>
+   <ul>
+    <li>DAB phase-shift control on HRTIM1 at 100 kHz, with phase commanded in degrees and hardware dead time of 150 ns.</li>
+    <li>Sinusoidal PWM for the five full bridges from a 512-entry sine table, 10 PWM signals across two boards.</li>
+    <li>Hardware synchronisation between the two boards so they stay phase-locked.</li>
+    <li>ADC sensing for V<sub>DC</sub>, I<sub>DC</sub> and a differential V<sub>AC</sub> channel; UART command interface and hardware fault monitor.</li>
+    <li>Zephyr RTOS v4 on the OwnTech core; joint hardware/software Interface Specification, iterated to v1.4 when the PCB changed late.</li>
+    <li>Separately: topology choice, component sizing, efficiency and thermal analysis in Python for the DC/DC stage of a 1U supply.</li>
+   </ul>
+  </div>
+  <div class="facts">
+   <div class="fact"><b>14</b><span>PWM signals on two STM32G474 boards</span></div>
+   <div class="fact"><b>100 kHz</b><span>DAB switching frequency</span></div>
+   <div class="fact"><b>184 ps</b><span>HRTIM resolution (170 MHz × 32)</span></div>
+   <div class="fact"><b>150 ns</b><span>dead time, set in hardware</span></div>
+   <div class="fact"><b>5 cells</b><span>IPOS topology, 1 kW</span></div>
+   <div class="fact"><b>v1.4</b><span>interface specification</span></div>
+  </div>
+ </article>
+ <div class="grid">
+  <article class="card"><h3>24 kW inverter</h3><p class="tag">Tesla Industries, Pakistan · 2023–2024</p>
+   <ul><li>Development from concept to full-load testing, including the user manual.</li></ul></article>
+  <article class="card"><h3>Hydrogen fuel-cell vehicle</h3><p class="tag">BEng final-year project · team of three · 2022–2023</p>
+   <ul><li>Electrolytic cell powered by a 5 W solar panel; prototype driven by two fuel cells in series.</li>
+   <li>Hydrogen production and run time under load characterised; research paper in SAE format.</li></ul></article>
+  <article class="card"><h3>150 W induction heater · fingerprint bank locker</h3><p class="tag">BEng projects</p>
+   <ul><li>Induction heater simulated in Proteus and LTspice, Arduino control.</li>
+   <li>Locker on ATmega328P with fingerprint sensor and GSM alert module.</li></ul></article>
+ </div>
+</div></section>
+
+<section class="band sec alt" id="rf"><div class="wrap">
+ <h2>RF &amp; microwave</h2>
+ <p class="intro">Design in ADS, fabrication, and measurement on a VNA, plus a research project on on-wafer calibration.</p>
+ <article class="feature">
+  <div>
+   <h3>Wilkinson power divider at 2.45 GHz: conventional and miniaturised</h3>
+   <p class="tag">M2 Passive High-Frequency Electronics · with Osama Khan · Nov 2026</p>
+   <ul>
+    <li>Designed in Keysight ADS (Hammerstad–Jensen line widths checked in LineCalc), fabricated on 0.8 mm FR4, measured on a Rohde &amp; Schwarz ZNB8 VNA.</li>
+    <li>Miniaturised by meandering the quarter-wave lines while keeping the 12 mm port pitch, 0.35 mm minimum gap and room for the SMD resistor.</li>
+    <li>The miniaturised divider measured better than the conventional one, with all reflections and isolation below −20 dB from 2.27 to 2.74 GHz.</li>
+    <li>Lessons: meander bends must keep the line width and count in the electrical length; the resistor gap and its parasitics set the isolation frequency.</li>
+   </ul>
+  </div>
+  <div>
+   <div class="facts">
+    <div class="fact"><b>−27.6 dB</b><span>input match at 2.45 GHz (miniaturised)</span></div>
+    <div class="fact"><b>−29.1 dB</b><span>isolation at 2.45 GHz</span></div>
+    <div class="fact"><b>3.3–3.4 dB</b><span>equal split to each output</span></div>
+    <div class="fact"><b>30 %</b><span>smaller footprint (41 % shorter divider)</span></div>
+   </div>
+   <p class="meta" style="margin-top:14px">Footprint from the Gerber files: 27.6 × 14.3 mm (conventional) vs 20.4 × 13.5 mm (miniaturised), 12 mm output pitch kept.</p>
+  </div>
+ </article>
+ <div class="grid">
+  <article class="card"><h3>Probe coupling and on-wafer calibration</h3><p class="tag">M2 research lab work · supervisors J.-D. Arnould and T. Bouzar · 2026</p>
+   <ul><li>Compared 16-term, SOLT and TRL calibration (and the open-short-thru de-embedding method) when a coupling capacitance links the two probes.</li>
+   <li>Calibration standards simulated in ADS with and without parasitics, 1–110 GHz, then processed in Python with scikit-rf.</li>
+   <li>Swept probe coupling (0–20 fF) and access-line length: 16-term stays exact, SOLT and TRL errors grow with coupling and frequency.</li></ul></article>
+  <article class="card"><h3>2.8 / 3.4 GHz microstrip diplexer</h3><p class="tag">M1 RF lab, UGA · team of two · Mar 2026</p>
+   <ul><li>Two filters on Rogers RO4003, designed and optimised in ADS, then fabricated and measured on a VNA.</li>
+   <li>RX S11 <span class="num">−24.5 dB</span>, S21 <span class="num">−0.87 dB</span>; TX S11 <span class="num">−34.4 dB</span> with <span class="num">−62 dB</span> rejection at 2.8 GHz.</li></ul></article>
+  <article class="card"><h3>Integrated RF front-end blocks at 2.45 GHz</h3><p class="tag">M2 RFIC lab work · 2026</p>
+   <ul><li>Hand calculations and simulation of a matching network, cascode LNA, mixer, VCO and power amplifier in a 0.35 µm CMOS technology.</li></ul></article>
+  <article class="card"><h3>Microstrip patch antenna</h3><p class="tag">M2 microwave course · in progress</p>
+   <ul><li>Layout and far-field simulation in ADS; fabrication and measurement of the full circuit are next.</li></ul></article>
+  <article class="card"><h3>Software-defined radio for drone detection</h3><p class="tag">Pak Aero Safe Drone Solutions · internship · Mar–Sep 2023</p>
+   <ul><li>Integration and testing of SDR systems (USRP, LabVIEW); RF component measurements with spectrum analyser and signal generator.</li></ul></article>
+ </div>
+</div></section>
+
+<section class="band sec" id="coursework"><div class="wrap">
+ <h2>Lab work from the M1</h2>
+ <p class="intro">Shorter projects that show how I measure and document.</p>
+ <div class="grid">
+  <article class="card"><h3>Embedded systems performance: 8-bit MCU to Linux SoC</h3><p class="tag">M1 Embedded Systems &amp; IoT · with M. Saleem · graded 15.9/20</p>
+   <ul><li>Measured GPIO speed, integer and floating-point performance from an 8-bit PIC to an ARM Cortex-A9 running Linux, on the oscilloscope.</li>
+   <li>Software vs hardware PWM, NEON SIMD auto-vectorisation, a sysfs Linux driver, and why Linux needs care for hard real-time control.</li></ul></article>
+  <article class="card"><h3>DC motor speed identification and PI control</h3><p class="tag">M1 SISO Feedback</p>
+   <ul><li>PRBS excitation from an Arduino, transfer-function identification in MATLAB, model validation.</li>
+   <li>Continuous PI design, Euler discretisation and implementation on the Arduino; closed-loop tests.</li></ul></article>
+  <article class="card"><h3>Electrostatic capacitor by finite differences</h3><p class="tag">M1 Numerical Field Computation · with Osama Khan</p>
+   <ul><li>5-point stencil solver in Python for potential, field, energy and capacitance; FEM meshing with Gmsh in a later homework.</li></ul></article>
+  <article class="card"><h3>Raspberry Pi Pico in MicroPython</h3><p class="tag">M1 Integrated Projects</p>
+   <ul><li>PWM, ADC and I/O on the RP2040 with Thonny, with I/O schematics and commented code.</li></ul></article>
+ </div>
+</div></section>
+
+<section class="band sec alt" id="experience"><div class="wrap">
+ <h2>Experience</h2>
+ <div class="grid" style="margin-top:14px">
+  <article class="card"><h3>Firmware Engineer Intern</h3><p class="tag">G2Elab, UGA, Grenoble · May–Jul 2026</p>
+   <ul><li>STM32 firmware for the 1 kW modular converter (see above).</li></ul></article>
+  <article class="card"><h3>Technical Service Engineer</h3><p class="tag">Shenzhen Growatt, Pakistan · Aug 2024–Jul 2025</p>
+   <ul><li>Component-level diagnosis and repair of inverter power and control boards, 3 to 125 kW, <span class="num">22 MW+</span> in total.</li>
+   <li>Fault and root-cause reports with R&amp;D; trained 50+ distributors and installers.</li></ul></article>
+  <article class="card"><h3>Technical Supervisor</h3><p class="tag">Tesla Industries, Pakistan · Jun 2023–Jul 2024</p>
+   <ul><li>Supervised the repair and testing labs, a team of 25–30 engineers and technicians.</li>
+   <li>Component-level repair and support on <span class="num">100 MW+</span> of inverters (3 to 125 kW) and UPS.</li>
+   <li>Solar installations with 3–60 kW inverters (on-grid, hybrid, off-grid) and EV chargers up to 22 kW.</li></ul></article>
+  <article class="card"><h3>Telecommunications Engineer Intern</h3><p class="tag">Pak Aero Safe Drone Solutions · Mar–Sep 2023</p>
+   <ul><li>SDR integration and testing for drone detection (USRP, LabVIEW).</li></ul></article>
+ </div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:8px}
+.sk div{border-left:2px solid var(--ac);padding-left:12px}
+.sk b{display:block;margin-bottom:4px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}}
+</style>
+<section class="band sec" id="education"><div class="wrap">
+ <h2>Education</h2>
+ <table class="stack" style="margin-top:14px"><thead><tr><th>Degree</th><th>Institution</th><th>Result</th><th>Years</th></tr></thead><tbody>
+  <tr><td>M2 Electrical Engineering and Control Systems, WICS</td><td>UGA / Grenoble INP–Phelma</td><td>In progress</td><td class="num">2026–2027</td></tr>
+  <tr><td>M1 Electrical Engineering and Control Systems</td><td>Université Grenoble Alpes</td><td>Assez Bien, 12.64/20 (60 ECTS)</td><td class="num">2025–2026</td></tr>
+  <tr><td>BEng (Hons) Electrical Engineering – Power</td><td>COMSATS University Islamabad</td><td>CGPA 3.43/4.0</td><td class="num">2019–2023</td></tr>
+ </tbody></table>
+ <p class="meta" style="margin-top:12px">Strongest M1 courses: linear dynamical systems (15.25), scientific programming in Python (15.1), numerical methods (14.5), state space representation (14.34). Strongest BEng courses: power electronics, power transmission, power distribution, renewable energy systems (all A).</p>
+</div></section>
+
+<section class="band sec alt" id="skills"><div class="wrap">
+ <h2>Skills</h2>
+ <div class="sk" style="margin-top:14px">
+  <div><b>Embedded</b>C/C++ on STM32 (STM32G474, HRTIM, ADC, UART), Zephyr RTOS, ATmega328P, Arduino, Raspberry Pi Pico (MicroPython) · RS485, CAN, I2C</div>
+  <div><b>RF and simulation</b>Keysight ADS, HFSS (beginner), Cadence, LTspice, PSpice, Proteus, Multisim · Python with scikit-rf · VNA, spectrum analyser, signal generator, USRP</div>
+  <div><b>Power electronics and lab</b>Buck, boost, DAB and full-bridge topologies, component sizing, efficiency and thermal analysis · oscilloscope, multimeter, soldering, component-level repair</div>
+  <div><b>Analysis</b>Python, MATLAB/Simulink, LabVIEW · Languages: English fluent; French A1, improving; Urdu and Punjabi native</div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap meta">Mamoon Tahir · <a href="https://linkedin.com/in/mamoontahir143">linkedin.com/in/mamoontahir143</a> · mamoontahir24@gmail.com · +33 7 44 15 21 08</div></footer>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>{
+const D={"conv":{"S11":[-10.9,-11.0,-11.1,-11.3,-11.4,-11.5,-11.7,-11.8,-12.0,-12.2,-12.5,-12.6,-12.8,-13.0,-13.3,-13.6,-14.2,-14.3,-14.9,-15.3,-15.8,-16.3,-17.1,-17.7,-18.3,-19.1,-19.7,-20.7,-21.1,-21.7,-21.9,-22.2,-20.6,-20.4,-19.3,-18.2,-17.3,-16.5,-15.5,-14.9,-14.2,-13.3,-12.8,-12.0,-11.7,-11.0,-10.5,-10.0,-9.8,-9.1,-8.8,-8.5,-8.3,-8.0,-7.9,-7.5,-7.4,-7.1,-6.8,-6.7,-6.4],"S21":[-3.56,-3.56,-3.55,-3.56,-3.55,-3.55,-3.55,-3.55,-3.54,-3.52,-3.51,-3.5,-3.5,-3.49,-3.48,-3.46,-3.46,-3.45,-3.44,-3.43,-3.42,-3.42,-3.41,-3.41,-3.4,-3.4,-3.4,-3.41,-3.41,-3.42,-3.43,-3.44,-3.45,-3.46,-3.45,-3.48,-3.51,-3.53,-3.56,-3.59,-3.62,-3.67,-3.72,-3.77,-3.81,-3.86,-3.92,-3.97,-4.02,-4.09,-4.13,-4.16,-4.22,-4.29,-4.34,-4.43,-4.49,-4.53,-4.56,-4.58,-4.64],"S31":[-3.54,-3.53,-3.52,-3.5,-3.5,-3.48,-3.48,-3.47,-3.46,-3.44,-3.42,-3.41,-3.4,-3.39,-3.38,-3.37,-3.35,-3.35,-3.33,-3.32,-3.31,-3.32,-3.32,-3.31,-3.3,-3.29,-3.29,-3.29,-3.29,-3.3,-3.32,-3.33,-3.34,-3.35,-3.37,-3.38,-3.39,-3.4,-3.45,-3.48,-3.52,-3.57,-3.63,-3.69,-3.74,-3.79,-3.84,-3.89,-3.92,-4.0,-4.07,-4.12,-4.18,-4.26,-4.32,-4.42,-4.47,-4.56,-4.58,-4.64,-4.7],"S22":[-14.4,-14.8,-15.3,-15.5,-15.8,-16.1,-16.4,-16.5,-16.7,-17.1,-17.0,-17.3,-17.3,-17.5,-17.5,-17.9,-17.8,-17.9,-18.1,-18.3,-18.5,-18.6,-18.6,-19.0,-19.3,-19.3,-19.6,-19.8,-19.6,-19.9,-20.1,-20.4,-19.7,-20.0,-19.8,-19.7,-18.6,-18.5,-18.1,-17.8,-17.4,-16.8,-16.3,-15.6,-15.5,-14.7,-14.4,-13.9,-13.5,-12.8,-12.8,-12.5,-12.0,-11.6,-11.5,-11.1,-10.9,-10.6,-10.5,-10.1,-9.7],"S32":[-13.5,-14.2,-15.0,-15.8,-16.4,-17.2,-17.8,-18.4,-19.0,-19.7,-20.4,-21.1,-21.8,-22.6,-23.3,-24.3,-25.4,-26.4,-27.9,-29.6,-31.0,-32.4,-33.7,-34.5,-32.6,-31.0,-28.6,-27.3,-25.5,-24.5,-23.2,-22.3,-21.2,-20.6,-20.0,-19.4,-18.4,-17.9,-17.2,-16.8,-16.3,-15.9,-15.5,-15.1,-14.9,-14.6,-14.3,-14.1,-13.8,-13.6,-13.2,-13.1,-12.8,-12.6,-12.4,-12.2,-11.9,-11.8,-11.6,-11.5,-11.2]},"f":[0.999,1.041,1.094,1.148,1.19,1.243,1.296,1.339,1.392,1.445,1.498,1.541,1.594,1.647,1.689,1.743,1.796,1.838,1.891,1.944,1.998,2.04,2.093,2.146,2.189,2.242,2.295,2.338,2.391,2.444,2.497,2.539,2.593,2.646,2.688,2.741,2.794,2.837,2.89,2.943,2.996,3.039,3.092,3.145,3.188,3.241,3.294,3.336,3.389,3.443,3.496,3.538,3.591,3.644,3.687,3.74,3.793,3.836,3.889,3.942,3.995],"mini":{"S11":[-10.6,-10.7,-10.7,-10.9,-10.9,-11.1,-11.3,-11.3,-11.5,-11.7,-11.9,-12.1,-12.3,-12.5,-12.7,-13.0,-13.5,-13.6,-14.2,-14.7,-15.3,-15.5,-16.6,-17.4,-18.3,-19.2,-20.6,-21.8,-24.5,-26.9,-31.0,-39.0,-40.5,-28.8,-25.3,-22.4,-20.6,-18.6,-17.2,-15.8,-14.8,-13.8,-13.0,-12.1,-11.6,-10.8,-10.1,-9.7,-9.3,-8.7,-8.2,-8.0,-7.6,-7.3,-7.1,-6.7,-6.4,-6.3,-6.0,-5.9,-5.7],"S21":[-3.59,-3.58,-3.58,-3.57,-3.57,-3.56,-3.56,-3.55,-3.55,-3.53,-3.52,-3.5,-3.49,-3.48,-3.47,-3.46,-3.44,-3.44,-3.42,-3.41,-3.39,-3.39,-3.38,-3.36,-3.35,-3.35,-3.33,-3.34,-3.33,-3.34,-3.34,-3.36,-3.36,-3.37,-3.37,-3.39,-3.41,-3.43,-3.47,-3.51,-3.54,-3.59,-3.65,-3.72,-3.76,-3.83,-3.89,-3.95,-4.04,-4.12,-4.19,-4.24,-4.33,-4.42,-4.49,-4.57,-4.64,-4.69,-4.78,-4.86,-4.94],"S31":[-3.6,-3.6,-3.6,-3.6,-3.59,-3.59,-3.59,-3.58,-3.58,-3.57,-3.56,-3.55,-3.53,-3.53,-3.53,-3.51,-3.5,-3.5,-3.48,-3.48,-3.45,-3.46,-3.45,-3.44,-3.43,-3.42,-3.42,-3.42,-3.42,-3.42,-3.44,-3.45,-3.45,-3.46,-3.47,-3.49,-3.51,-3.52,-3.56,-3.61,-3.66,-3.7,-3.77,-3.84,-3.9,-3.97,-4.04,-4.11,-4.17,-4.26,-4.36,-4.42,-4.49,-4.59,-4.65,-4.76,-4.83,-4.92,-5.0,-5.08,-5.17],"S22":[-23.3,-24.2,-26.0,-27.9,-28.9,-29.7,-29.7,-29.7,-29.2,-27.8,-26.7,-26.5,-25.1,-24.8,-24.1,-23.9,-23.2,-23.2,-22.9,-23.1,-23.4,-22.8,-22.9,-23.6,-24.2,-24.3,-25.1,-24.6,-25.7,-25.8,-27.1,-26.4,-25.0,-24.7,-23.9,-22.9,-20.8,-20.2,-19.0,-17.8,-17.0,-16.0,-15.2,-14.1,-13.8,-12.8,-12.4,-11.7,-11.1,-10.4,-10.2,-9.6,-9.1,-8.7,-8.5,-8.0,-7.8,-7.5,-7.4,-7.1,-7.0],"S32":[-9.1,-9.4,-9.7,-10.1,-10.4,-10.8,-11.2,-11.6,-12.0,-12.5,-12.9,-13.4,-13.9,-14.4,-14.9,-15.6,-16.3,-16.9,-17.7,-18.7,-19.8,-20.6,-22.1,-23.6,-25.1,-26.8,-29.0,-30.2,-31.4,-29.6,-27.4,-25.8,-24.1,-22.4,-21.2,-20.1,-19.1,-18.3,-17.4,-16.6,-15.9,-15.4,-14.8,-14.3,-13.9,-13.3,-12.8,-12.5,-12.0,-11.6,-11.1,-10.9,-10.3,-9.9,-9.5,-9.0,-8.4,-8.1,-7.5,-7.1,-6.4]}};
+const s=document.getElementById('sp');let key='S11';
+const R={S11:[-45,0],S21:[-4.8,-3],S22:[-40,0],S32:[-40,0]};
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=48,Rm=14,T=16,B=40,sm=W<520;
+const ac='var(--ac)',mu='var(--mute)',ru='var(--rule)',ink='var(--ink)';
+const [y0,y1]=R[key],fx=f=>L+(f-1)/3*(W-L-Rm),fy=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+let g='';const step=key==='S21'?0.5:10;
+for(let v=Math.ceil(y0/step)*step;v<=y1+1e-9;v+=step){g+=`<line x1="${L}" x2="${W-Rm}" y1="${fy(v)}" y2="${fy(v)}" style="stroke:${ru}"/><text x="${L-6}" y="${fy(v)+4}" text-anchor="end" font-size="12" style="fill:${mu}">${(+v.toFixed(1))}</text>`}
+for(let f=1;f<=4;f+=sm?1:0.5)g+=`<text x="${fx(f)}" y="${H-B+18}" text-anchor="middle" font-size="12" style="fill:${mu}">${f}</text>`;
+g+=`<line x1="${fx(2.45)}" x2="${fx(2.45)}" y1="${T}" y2="${H-B}" style="stroke:${mu}" stroke-dasharray="3 3"/><text x="${(L+W-Rm)/2}" y="${H-6}" text-anchor="middle" font-size="12" style="fill:${mu}">Frequency (GHz)</text><text x="10" y="${T+4}" font-size="12" style="fill:${mu}">dB</text>`;
+const path=a=>a.map((v,i)=>(i?'L':'M')+fx(D.f[i]).toFixed(1)+','+fy(Math.max(y0,Math.min(y1,v))).toFixed(1)).join('');
+const lines=key==='S21'?[['conv','S21',ink,''],['conv','S31',ink,'5 4'],['mini','S21',ac,''],['mini','S31',ac,'5 4']]:[['conv',key,ink,''],['mini',key,ac,'']];
+for(const [d,k,c,da] of lines)g+=`<path d="${path(D[d][k])}" fill="none" style="stroke:${c}" stroke-width="2.2" stroke-dasharray="${da}"/>`;
+g+=`<rect x="${W-Rm-150}" y="${T+6}" width="146" height="44" rx="6" style="fill:var(--bg)" opacity=".9"/><line x1="${W-Rm-140}" x2="${W-Rm-116}" y1="${T+20}" y2="${T+20}" style="stroke:${ink}" stroke-width="2.2"/><text x="${W-Rm-110}" y="${T+24}" font-size="12" style="fill:${ink}">Conventional</text><line x1="${W-Rm-140}" x2="${W-Rm-116}" y1="${T+38}" y2="${T+38}" style="stroke:${ac}" stroke-width="2.2"/><text x="${W-Rm-110}" y="${T+42}" font-size="12" style="fill:${ink}">Miniaturised</text>`;
+if(key==='S21')g+=`<text x="${L+8}" y="${H-B-8}" font-size="12" style="fill:${mu}">solid S21, dashed S31</text>`;
+s.innerHTML=g};
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{key=b.dataset.k;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+const ro=new ResizeObserver(draw);ro.observe(s);
+}</script>
+</body></html>
